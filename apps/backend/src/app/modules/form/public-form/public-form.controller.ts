@@ -24,6 +24,7 @@ import { IPopulatedMultirespondentForm } from '../../../../types'
 import { isTest } from '../../../config/config'
 import { createLoggerWithLabel } from '../../../config/logger'
 import { isMongoError } from '../../../utils/handle-mongo-error'
+import { buildErrorDto } from '../../../utils/i18n-error'
 import { createReqMeta, getRequestIp } from '../../../utils/request'
 import { getFormIfPublic } from '../../auth/auth.service'
 import * as BillingService from '../../billing/billing.service'
@@ -120,13 +121,13 @@ export const handleGetPublicForm: ControllerHandler<
         error,
       })
     }
-    const { errorMessage, statusCode } = mapRouteError(error)
+    const { statusCode, ...errorResponse } = mapRouteError(error)
 
     // Specialized error response for PrivateFormError.
     // This is to maintain backwards compatibility with the middleware implementation
     if (error instanceof PrivateFormError) {
       return res.status(statusCode).json({
-        message: error.message,
+        ...buildErrorDto(errorResponse),
         // Flag to prevent default 404 subtext ("please check link") from
         // showing.
         isPageFound: true,
@@ -134,7 +135,7 @@ export const handleGetPublicForm: ControllerHandler<
       })
     }
 
-    return res.status(statusCode).json({ message: errorMessage })
+    return res.status(statusCode).json(buildErrorDto(errorResponse))
   }
 
   const form = formResult.value
@@ -468,13 +469,13 @@ export const handleGetPublicFormSampleSubmission: ControllerHandler<
         error,
       })
     }
-    const { errorMessage, statusCode } = mapRouteError(error)
+    const { statusCode, ...errorResponse } = mapRouteError(error)
 
     // Specialized error response for PrivateFormError.
     // This is to maintain backwards compatibility with the middleware implementation
     if (error instanceof PrivateFormError) {
       return res.status(statusCode).json({
-        message: error.message,
+        ...buildErrorDto(errorResponse),
         // Flag to prevent default 404 subtext ("please check link") from
         // showing.
         isPageFound: true,
@@ -482,7 +483,7 @@ export const handleGetPublicFormSampleSubmission: ControllerHandler<
       })
     }
 
-    return res.status(statusCode).json({ message: errorMessage })
+    return res.status(statusCode).json(buildErrorDto(errorResponse))
   }
 
   const form = formResult.value
@@ -657,8 +658,8 @@ export const _handleFormAuthRedirect: ControllerHandler<
         },
         error,
       })
-      const { statusCode, errorMessage } = mapFormAuthError(error)
-      return res.status(statusCode).json({ message: errorMessage })
+      const { statusCode, ...errorResponse } = mapFormAuthError(error)
+      return res.status(statusCode).json(buildErrorDto(errorResponse))
     })
 }
 
