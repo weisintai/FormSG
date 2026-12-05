@@ -1,3 +1,5 @@
+/// <reference types="jest" />
+
 import expressHandler from '__tests__/unit/backend/helpers/jest-express'
 import { ObjectId } from 'bson'
 import { Request } from 'express'
@@ -1438,6 +1440,7 @@ describe('public-form.controller', () => {
       expect(mockRes.json).toHaveBeenCalledWith({
         message:
           'Please ensure that the form has authentication enabled. Please refresh and try again.',
+        messageKey: 'features.publicForm.backendErrors.auth.authTypeMismatch',
       })
     })
 
@@ -1465,6 +1468,7 @@ describe('public-form.controller', () => {
       expect(mockRes.json).toHaveBeenCalledWith({
         message:
           'This form does not have a valid eServiceId. Please refresh and try again.',
+        messageKey: 'features.publicForm.backendErrors.auth.noEsrvcId',
       })
     })
 
@@ -1487,6 +1491,7 @@ describe('public-form.controller', () => {
       expect(mockRes.status).toHaveBeenCalledWith(500)
       expect(mockRes.json).toHaveBeenCalledWith({
         message: 'Sorry, something went wrong. Please try again.',
+        messageKey: 'features.publicForm.backendErrors.auth.unknown',
       })
     })
 
@@ -1517,6 +1522,7 @@ describe('public-form.controller', () => {
       expect(mockRes.status).toHaveBeenCalledWith(500)
       expect(mockRes.json).toHaveBeenCalledWith({
         message: 'Sorry, something went wrong. Please try again.',
+        messageKey: 'features.publicForm.backendErrors.auth.unknown',
       })
     })
 
@@ -1547,6 +1553,7 @@ describe('public-form.controller', () => {
       expect(mockRes.status).toHaveBeenCalledWith(500)
       expect(mockRes.json).toHaveBeenCalledWith({
         message: 'Sorry, something went wrong. Please try again.',
+        messageKey: 'features.publicForm.backendErrors.auth.unknown',
       })
     })
   })
