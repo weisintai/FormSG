@@ -97,6 +97,7 @@ describe('public-form.submissions.routes', () => {
         expect(response.status).toBe(200)
         expect(response.body).toEqual({
           message: 'Form submission successful.',
+          messageKey: 'features.publicForm.backendSuccess.submittedWithPeriod',
           submissionId: expect.any(String),
           timestamp: expect.any(Number),
         })
@@ -270,6 +271,7 @@ describe('public-form.submissions.routes', () => {
         // expect(response.status).toBe(200)
         expect(response.body).toEqual({
           message: 'Form submission successful.',
+          messageKey: 'features.publicForm.backendSuccess.submittedWithPeriod',
           submissionId: expect.any(String),
           timestamp: expect.any(Number),
         })
@@ -431,6 +433,7 @@ describe('public-form.submissions.routes', () => {
         expect(response.status).toBe(200)
         expect(response.body).toEqual({
           message: 'Form submission successful.',
+          messageKey: 'features.publicForm.backendSuccess.submittedWithPeriod',
           submissionId: expect.any(String),
           timestamp: expect.any(Number),
         })
@@ -798,6 +801,7 @@ describe('public-form.submissions.routes', () => {
         expect(response.status).toBe(200)
         expect(response.body).toEqual({
           message: 'Form submission successful.',
+          messageKey: 'features.publicForm.backendSuccess.submittedWithPeriod',
           submissionId: expect.any(String),
           timestamp: expect.any(Number),
         })
@@ -832,6 +836,7 @@ describe('public-form.submissions.routes', () => {
         expect(response.status).toBe(200)
         expect(response.body).toEqual({
           message: 'Form submission successful.',
+          messageKey: 'features.publicForm.backendSuccess.submittedWithPeriod',
           submissionId: expect.any(String),
           timestamp: expect.any(Number),
         })
@@ -863,6 +868,7 @@ describe('public-form.submissions.routes', () => {
         expect(response.status).toBe(200)
         expect(response.body).toEqual({
           message: 'Form submission successful.',
+          messageKey: 'features.publicForm.backendSuccess.submittedWithPeriod',
           submissionId: expect.any(String),
           timestamp: expect.any(Number),
         })
@@ -896,6 +902,7 @@ describe('public-form.submissions.routes', () => {
         expect(response.status).toBe(200)
         expect(response.body).toEqual({
           message: 'Form submission successful.',
+          messageKey: 'features.publicForm.backendSuccess.submittedWithPeriod',
           submissionId: expect.any(String),
           timestamp: expect.any(Number),
         })
@@ -927,6 +934,7 @@ describe('public-form.submissions.routes', () => {
         expect(response.status).toBe(200)
         expect(response.body).toEqual({
           message: 'Form submission successful.',
+          messageKey: 'features.publicForm.backendSuccess.submittedWithPeriod',
           submissionId: expect.any(String),
           timestamp: expect.any(Number),
         })
@@ -1192,6 +1200,8 @@ describe('public-form.submissions.routes', () => {
           expect(response.status).toBe(200)
           expect(response.body).toEqual({
             message: 'Form submission successful.',
+            messageKey:
+              'features.publicForm.backendSuccess.submittedWithPeriod',
             submissionId: expect.any(String),
             timestamp: expect.any(Number),
           })
@@ -1354,6 +1364,8 @@ describe('public-form.submissions.routes', () => {
           expect(response.status).toBe(200)
           expect(response.body).toEqual({
             message: 'Form submission successful.',
+            messageKey:
+              'features.publicForm.backendSuccess.submittedWithPeriod',
             submissionId: expect.any(String),
             timestamp: expect.any(Number),
           })
