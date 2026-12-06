@@ -165,6 +165,8 @@ const submitMultirespondentForm = async (
       return res.status(StatusCodes.UNPROCESSABLE_ENTITY).json({
         message:
           'Payments are currently unavailable for this form. Please try again later, or contact the form admin.',
+        messageKey:
+          'features.publicForm.backendErrors.submission.payment.unavailable',
       })
     }
     return _createPaymentSubmission({
@@ -197,6 +199,7 @@ const submitMultirespondentForm = async (
   // Send success back to client
   res.json({
     message: 'Form submission successful.',
+    messageKey: 'features.publicForm.backendSuccess.submittedWithPeriod',
     submissionId: submission._id,
     timestamp: (submission.created || new Date()).getTime(),
     mrfStep: submission.workflowStep,
@@ -266,6 +269,8 @@ const _createPaymentSubmission = async ({
     return res.status(StatusCodes.INTERNAL_SERVER_ERROR).json({
       message:
         "The form's payment settings are invalid. Please contact the admin of the form to rectify the issue.",
+      messageKey:
+        'features.publicForm.backendErrors.submission.payment.invalidSettings',
     })
   }
 
@@ -284,6 +289,8 @@ const _createPaymentSubmission = async ({
     return res.status(StatusCodes.INTERNAL_SERVER_ERROR).json({
       message:
         "The form's payment settings are invalid. Please contact the admin of the form to rectify the issue.",
+      messageKey:
+        'features.publicForm.backendErrors.submission.payment.invalidSettings',
     })
   }
 
@@ -298,6 +305,8 @@ const _createPaymentSubmission = async ({
     return res.status(StatusCodes.BAD_REQUEST).json({
       message:
         "The form's payment settings are invalid. Please contact the admin of the form to rectify the issue.",
+      messageKey:
+        'features.publicForm.backendErrors.submission.payment.invalidSettings',
     })
   }
 
@@ -333,10 +342,11 @@ const _createPaymentSubmission = async ({
       return res.status(StatusCodes.BAD_REQUEST).json({
         message:
           'Could not save pending submission. For assistance, please contact the person who asked you to fill in this form.',
+        messageKey:
+          'features.publicForm.backendErrors.submission.payment.pendingSubmissionSaveFailed',
       })
     }
-    const { errorMessage, statusCode } = mapRouteError(error)
-    return res.status(statusCode).json({ message: errorMessage })
+    return sendRouteError(res, mapRouteError(error))
   }
   const pendingSubmission = createPendingSubmissionResult.value
   const pendingSubmissionId = pendingSubmission.id
@@ -380,6 +390,8 @@ const _createPaymentSubmission = async ({
     return res.status(StatusCodes.BAD_GATEWAY).json({
       message:
         'There was a problem creating the payment intent. Please try again.',
+      messageKey:
+        'features.publicForm.backendErrors.submission.payment.intentCreateFailed',
     })
   }
 
@@ -430,6 +442,8 @@ const _createPaymentSubmission = async ({
     return res.status(StatusCodes.INTERNAL_SERVER_ERROR).json({
       message:
         'There was a problem updating the payment document. Please try again.',
+      messageKey:
+        'features.publicForm.backendErrors.submission.payment.documentUpdateFailed',
     })
   }
 
@@ -445,6 +459,7 @@ const _createPaymentSubmission = async ({
 
   return res.json({
     message: 'Form submission successful',
+    messageKey: 'features.publicForm.backendSuccess.submitted',
     submissionId: pendingSubmissionId,
     timestamp: (pendingSubmission.created || new Date()).getTime(),
     paymentData: { paymentId },
@@ -547,6 +562,7 @@ const updateMultirespondentSubmission = async (
   // Send success back to client
   res.json({
     message: 'Form submission successful.',
+    messageKey: 'features.publicForm.backendSuccess.submittedWithPeriod',
     submissionId,
     timestamp: (submission.created || new Date()).getTime(),
     mrfStep: submission.workflowStep,
@@ -817,6 +833,7 @@ const sendPendingMrfSubmissionReminder: ControllerHandler<
       })
       res.json({
         message: `Reminder sent successfully.`,
+        messageKey: 'features.publicForm.backendSuccess.reminderSent',
         submissionId: submissionId,
       })
 
