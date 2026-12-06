@@ -53,6 +53,8 @@ export interface PublicForm {
         totalSizeExceeded: string
         virusScanFailed: string
         cleanFileDownloadFailed: string
+        emailSizeExceeded: string
+        invalid: string
       }
       mrf: {
         missingSubmitterId: string
@@ -60,6 +62,7 @@ export interface PublicForm {
         workflowStopped: string
         invalidWorkflowType: string
         expectedResponseNotFound: string
+        noLongerPending: string
       }
       payment: {
         invalidSettings: string
@@ -67,8 +70,24 @@ export interface PublicForm {
         intentCreateFailed: string
         documentUpdateFailed: string
         settingsUpdated: string
+        unavailable: string
       }
       generic: string
+      processingFailed: string
+      sendFailed: string
+      exports: {
+        jsonConversion: string
+        attachmentUrls: string
+        databaseRetrieval: string
+        stream: string
+      }
+      missingPublicKey: string
+      formNotFound: string
+      multipart: { missingHeaders: string; parseFailed: string }
+      refreshAndRetry: string
+      formTakenDown: string
+      forbidden: string
+      loginRequired: string
     }
   }
   errors: {
@@ -215,6 +234,11 @@ export interface PublicForm {
       logoutLoading: string
       backToLogin: string
     }
+  }
+  backendSuccess: {
+    submitted: string
+    submittedWithPeriod: string
+    reminderSent: string
   }
 }
 
